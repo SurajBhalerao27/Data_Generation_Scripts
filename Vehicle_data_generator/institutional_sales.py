@@ -9,6 +9,17 @@ DEVICE_MODELS = {
     "4G": "AEPL051400"
 }
 
+# Fixed ICCID list (source of truth)
+ICCID_VALUES = [
+    "89916420534724548021", "89916420534724548022", "89916420534724548023",
+    "89916420534724548024", "89916420534724548025", "89916420534724548026",
+    "89916420534724548027", "89916420534724548028", "89916420534724548029",
+    "89916420534724548030", "89916420534724548031", "89916420534724548032",
+    "89916420534724548033", "89916420534724548034", "89916420534724548035",
+    "89916420534724548036", "89916420534724548037", "89916420534724548038",
+    "89916420534724548039", "89916420534724548040", "89916420534724548041"
+]
+
 def generate_random_imei():
     return ''.join(str(random.randint(0, 9)) for _ in range(15))
 
@@ -26,6 +37,9 @@ def generate_institutional_sales(device_type="4G", number_of_records=10, output_
     if device_type not in DEVICE_MODELS:
         raise ValueError("Invalid device type. Must be '2G' or '4G'.")
 
+    if number_of_records > len(ICCID_VALUES):
+        raise ValueError(f"Requested {number_of_records} records, but only {len(ICCID_VALUES)} fixed ICCIDs are available.")
+
     if output_dir is None:
         output_dir = os.getcwd()
     os.makedirs(output_dir, exist_ok=True)
@@ -37,7 +51,7 @@ def generate_institutional_sales(device_type="4G", number_of_records=10, output_
     start_date = datetime.today()
     expiry_date = start_date + timedelta(days=730)
 
-    iccid_list = [f"8991{str(100000000000000 + i)}" for i in range(number_of_records)]
+    iccid_list = ICCID_VALUES[:number_of_records]
 
     records = []
 

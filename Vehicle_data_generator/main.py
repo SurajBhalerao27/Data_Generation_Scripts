@@ -13,7 +13,7 @@ def main():
     choice = input("Enter your choice : ")
 
     if choice == '1':
-        generate_excel_random()
+        generate_excel_random() 
     elif choice == '2':
         device_type = input("Enter device type : ") or "4G"
         number_of_records = int(input("Enter number of records (default: 10): ") or 10)
