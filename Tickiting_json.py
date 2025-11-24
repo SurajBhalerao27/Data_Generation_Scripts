@@ -121,7 +121,7 @@ def generate_vehicle_data():
         "868274067382103"
     ]
     
-    for i in range(5):
+    for i in range(3):
         vehicle = base_data.copy()
         vehicle.update({
             "VIN_NO": VIN_NO[i],

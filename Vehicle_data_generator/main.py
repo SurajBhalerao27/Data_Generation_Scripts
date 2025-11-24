@@ -5,7 +5,7 @@ from fotaBatchGenerator import generate_fota_batch_csv
 
 
 def main():
-    print("\n🚗 --- Vehicle Data Generator ---")
+    print("\n --- Vehicle Data Generator ---")
     print("1. Generate SIM Batch Details")
     print("2. Generate Ticketing Tool JSON Data")
     print("3. Generate FOTA Batch CSV File")
