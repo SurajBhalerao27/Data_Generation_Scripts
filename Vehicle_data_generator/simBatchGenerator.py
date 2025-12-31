@@ -49,7 +49,7 @@ def generate_sim_batch_csv(num_records: int = 10, output_dir: str = "output"):
     os.makedirs(output_dir, exist_ok=True)
 
     date_str = datetime.today().strftime("%Y%m%d")
-    output_file = os.path.join(output_dir, f"SIM_Batch_{date_str}.csv")
+    output_file = os.path.join(output_dir, f"Card_details_{date_str}.csv")
 
     with open(output_file, mode="w", newline="") as file:
         writer = csv.writer(file)
